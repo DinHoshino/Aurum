@@ -1,0 +1,57 @@
+import { _electron } from 'playwright-core'
+import { mkdtempSync, mkdirSync,rmSync } from 'node:fs'
+import { resolve } from 'node:path'
+mkdirSync('.test-data',{recursive:true})
+const profile=mkdtempSync(resolve('.test-data/screen-'))
+const target=process.argv[2]||process.env.AURUM_TEST_EXE
+const app=await _electron.launch({executablePath:target||resolve('node_modules/electron/dist/electron.exe'),
+  args:[...(target?[]:['.']),'--mute-audio','--user-data-dir='+profile,'--disable-renderer-backgrounding']})
+try {
+ const p=await app.firstWindow()
+ p.setDefaultTimeout(7500)
+ p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,250))})
+ p.on('pageerror',m=>console.log(m))
+ const snap=async(name)=>{
+   await p.waitForTimeout(500)
+   await p.screenshot({path:'.test-data/'+name+'.png'})
+ }
+ await p.waitForLoadState('domcontentloaded')
+ console.log(p.url())
+ await snap('login')
+ await p.locator('#host').pressSequentially('https://localhost:45555/music')
+ await p.locator('#user').focus()
+ if(await p.locator('#host').inputValue()!=='localhost/music'||await p.locator('#port').inputValue()!=='45555')throw Error('Typed URL split failed')
+ await p.locator('.linkDevice').click()
+ await p.getByPlaceholder('192.168.1.25:51400').waitFor()
+ await p.keyboard.press('Escape')
+ await p.locator('.preview').click()
+ await p.waitForTimeout(400)
+ await snap('home')
+ await p.locator('.songStart').filter({hasText:'Solar Drift'}).click()
+ await p.mouse.move(655,13)
+ await p.locator('footer [title=Пауза]').waitFor()
+ await p.waitForTimeout(1200)
+ await snap('playing')
+ console.log('Actual WebGL',await p.evaluate(()=>!!document.querySelector('canvas').getContext('webgl2')))
+ await p.locator('.zoom').click()
+ await snap('theater')
+ await p.keyboard.press('Escape')
+ await p.getByText('Подборки',{exact:true}).click()
+ await snap('mixes')
+ await p.getByRole('button',{name:'Главная',exact:true}).click()
+ await p.locator('.tune').click()
+ await snap('tune')
+ await p.locator('.modal').getByRole('button',{name:'Сейчас',exact:true}).click()
+ await p.locator('.modal').getByRole('button',{name:'Запустить волну',exact:true}).click()
+ await p.locator('footer').getByTitle('Очередь').click()
+ await snap('queue')
+ await p.keyboard.press('Escape')
+ await p.locator('.songStart').nth(1).click()
+ await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setSize(946,646))
+ await snap('small')
+ await p.locator('.exitDemo').click()
+ await snap('small-login')
+} finally {
+ await app.close()
+ if(profile.startsWith(resolve('.test-data/screen-')))rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300})
+}

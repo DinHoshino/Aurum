@@ -1,0 +1,52 @@
+.modal:has(.soundDesk){width:min(614px,94vw);max-height:calc(100vh - 26px);padding:24px 29px}
+.soundDesk .eqTitle h2{margin:0}
+.eqTitle{gap:14px}
+.eqTitle>span{font:500 10px var(--mono);letter-spacing:.13em;color:#95b9a2;border:1px solid #b2f6c628;padding:3px 8px;border-radius:6px}
+.eqActions{margin-block:15px 11px}
+.eqActions select{width:218px;height:36px;font-size:13px;border-radius:9px}
+.eqActions button:hover{color:#ffdc95}
+.signature{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.signature button{border:1px solid #88b99536;border-radius:11px;background:linear-gradient(120deg,#75df9a12,#c2ffc803);font-size:13px;height:41px;color:#cadbd1}
+.signature button svg{color:#8eddb7}
+.signature button:hover{background:#96c99614}
+.signature button[aria-pressed=true]{border-color:#f8bc6b80;color:#ffcf80;background:linear-gradient(140deg,#80512788,#ffc6750f);box-shadow:inset 0 1px #fff4bf0e,0 3px 15px #e7ae4b09}
+.signature button[aria-pressed=true] svg{color:inherit;filter:drop-shadow(0 0 6px #ffc6534d)}
+.modal .soundDesk .presetHint{margin:10px 0 14px;font-size:12px;color:#a6c1b2}
+.soundDesk .bands{
+ --rail-height:clamp(115px,18.3vh,172px);
+ display:grid;grid-template-columns:repeat(8,1fr);margin:0;position:relative;isolation:isolate;
+ background:linear-gradient(155deg,#071711,#09150f);box-shadow:inset 0 13px 22px #0002,inset 0 0 0 1px #45624f80,0 1px 1px #caffb30f;
+ padding:13px 16px 13px 34px;border-radius:15px
+}
+.bands .toneAxis{display:flex;flex-direction:column;justify-content:space-between;text-align:right;position:absolute;left:11px;top:39px;height:calc(var(--rail-height) + 10px)}
+.toneAxis span,.bands small{font:500 10px/10px var(--mono);color:#829488}
+.bands small{position:absolute;bottom:15px;left:17px}
+.toneCurve{position:absolute;top:44px;left:34px;right:16px;height:var(--rail-height);z-index:-1;background:repeating-linear-gradient(#cee5980f 0 1px,transparent 1px 25%);border-bottom:1px solid #cee5980f}
+.toneCurve svg{width:100%;height:100%;overflow:visible}
+.soundDesk .bands label{position:relative;display:grid;justify-items:center;gap:15px;grid-template-rows:16px var(--rail-height) 16px;color:#b1c6b7;--band:#ffc273}
+.bands label.cut{--band:#6eddad}
+.soundDesk .bands label span{color:var(--band)}
+.soundDesk .bands label:not(.boost,.cut) span{color:#7b9783}
+.bands b{font:500 12px var(--mono)}
+.bandRail{position:relative;width:5px;height:100%;border-radius:8px;background:#1a3027;box-shadow:0 1px #fff1,inset 0 0 0 1px #010a0533}
+.bandRail i{position:absolute;width:100%;background:var(--band);border-radius:4px;box-shadow:0 0 12px color-mix(in srgb,var(--band) 27%,transparent)}
+.bands label .bandRail input{position:absolute;width:36px;height:calc(100% + 17px);top:-8.5px;left:50%;translate:-50% 0;cursor:ns-resize;appearance:none;background:transparent;outline-offset:0}
+.bandRail input::-webkit-slider-thumb{appearance:none;display:block;width:25px;height:17px;border-radius:6px;background:linear-gradient(#ffebbd,var(--band) 41%,color-mix(in srgb,var(--band) 75%,#5f3904) 80%);
+ box-shadow:inset 0 1px #fff9,inset 0 -3px #24190940,0 3px 9px #000a,0 0 14px color-mix(in srgb,var(--band) 22%,transparent)}
+.bandRail input:is(:hover,:focus-visible)::-webkit-slider-thumb{filter:brightness(1.15)}
+.soundDesk .visualHeader{margin-top:19px;border-top:1px solid #baffbf19;padding-top:15px}
+.soundDesk .visualModes button{height:31px;padding-inline:13px;font:700 12px 'Manrope'}
+.soundDesk .visualOption{margin-top:12px}
+.soundDesk .visualOption>span{font-size:13px;color:#cad8d0}
+.soundDesk .strength{margin-top:10px}
+.soundDesk .sense{margin-top:10px;gap:16px}
+.sense output{width:52px;color:var(--gold);font:500 13px var(--mono);text-align:right}
+@media(max-height:740px){
+ .modal:has(.soundDesk){padding:16px 24px}
+ .soundDesk .eqActions{margin-block:7px}
+ .soundDesk .signature button{height:35px}
+ .modal .soundDesk .presetHint{margin:5px 0 7px}
+ .soundDesk .visualHeader{margin-top:12px;padding-top:11px}
+ .soundDesk .visualOption{margin-top:8px}
+ .soundDesk .bands{--rail-height:clamp(86px,16vh,120px)}
+}

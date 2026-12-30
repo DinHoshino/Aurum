@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="240" viewBox="0 0 288 60" preserveAspectRatio="xMaxYMid slice">
+<defs>
+ <radialGradient id="sky" cx="73%" cy="47%" r="53%" gradientTransform="translate(0 -0.5) scale(1 2)">
+  <stop stop-color="#f89538"/><stop offset=".18" stop-color="#ac602a"/><stop offset=".38" stop-color="#2a4737"/><stop offset=".72" stop-color="#102f26"/><stop offset="1" stop-color="#071510"/>
+ </radialGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5a8"/><stop offset="1" stop-color="#ff7628"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#8f5838"/><stop offset=".16" stop-color="#2d3025"/><stop offset="1" stop-color="#0b1816"/></linearGradient>
+ <radialGradient id="shine"><stop stop-color="#fb682a"/><stop offset="1" stop-color="#d73415" stop-opacity="0"/></radialGradient>
+ <pattern id="scan" width="1" height="2" patternUnits="userSpaceOnUse"><rect width="1" height=".32" opacity=".14"/></pattern>
+ <g id="tree"><path d="M0 0h1v3h1v2h1v2H2v1h1v2h1v1H2v1h2v2h2v1H3v1h1v2h2v2h2v1H2v5H0v-5h-7v-1h2v-2h1v-1h2v-2h-4v-1h2v-2h2v-1h-2v-1h1V8h2V7h-2V5h2V3H0Z"/></g>
+ <g id="tower"><path fill="#0c251f" d="M0 0h6v17H0zM1-2h2v3H1zM2-6h.5v5H2z"/><path fill="#ffb965" d="M2-6h1v1H2zM1 2h2v1H1zM4 5h1v1H4zM1 7h1v1H1zM4 10h1v1H4z"/></g>
+ <g id="lamp"><path d="M0 0h1v-15h-6v1h5Z" fill="#081812"/><path d="M-5-15h4v1h-4Z" fill="#ffcb68"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h288v60H0z"/>
+<g fill="#ffc47b" opacity=".75"><path d="M195 5h1v1h-1zM233 8h1v1h-1zM177 12h1v1h-1zM252 5h1v1h-1zM154 8h1v1h-1zM187 17h1v1h-1zM239 3h7v.5h-7zM220 8h9v.5h-9z"/></g>
+<circle fill="url(#sun)" cx="210" cy="21" r="13"/>
+<path stroke="#b65c26" opacity=".62" stroke-width=".8" d="M196 21h28m-28 3h29m-27 3h26m-26 3h25"/>
+<g shape-rendering="crispEdges">
+ <path fill="#17342d" d="M65 36V15l48 7 28-8 12 4 7 5 10-2 12 6 10-2 12 5 12-1 16-6 7 2 15-7 10 2 24-11v30z"/>
+ <use href="#tower" x="182" y="23"/><use href="#tower" x="190" y="27"/><use href="#tower" x="232" y="21"/><use href="#tower" x="239" y="25"/>
+ <path fill="#0c2b21" d="M100 18h6v-8h8v4h9v5h15v-7h10v7h6v-4h3v7h6v-7h5v2h3v6h9v5h5v2h12v-3h4v5h8v2h8v-4h4v-4h6v-2h4v5h18V15h10V9h8v11h15V5h8v34H100Z"/>
+ <path fill="#fcb969" d="M172 25h5v1h-5zM173 29h2v1h-2zM158 26h3v1h-3zM214 32h1v1h-1zM222 28h3v1h-3zM224 30h2v1h-2zM196 32h2v1h-2zM252 19h2v1h-2z"/>
+ <path fill="#44b988" d="M151 22h3v1h-3zM180 31h4v1h-4zM228 28h3v1h-3zM254 16h1v1h-1zM243 30h5v1h-5z"/>
+ <path fill="#051710" d="M0 31h288v29H0z"/>
+ <g fill="#061a13"><use href="#tree" x="132" y="10"/><use href="#tree" x="148" y="13"/><use href="#tree" x="179" y="14"/><use href="#tree" x="247" y="9"/><use href="#tree" transform="translate(269 0) scale(1.6)"/><use href="#tree" transform="translate(286 -9) scale(2)"/></g>
+ <path fill="url(#road)" d="M205 33h12l71 24v3H112Z"/>
+ <path fill="#c7772c" d="M206 33l-82 27h-12l90-26zM217 33l71 21v3Z"/>
+ <path fill="#f2bc64" d="M207 34l-66 26h-6zM214 33l67 27h-6zM209 34l-5 3h2zM200 40h2l-5 3h-3zM186 49h4l-16 11h-8z"/>
+ <path fill="#447d5d" d="M201 34l-81 9v-2zM221 34l67 5v2zM218 34l70 11v1z"/>
+ <use href="#lamp" transform="translate(252 36) scale(1.9)"/><use href="#lamp" transform="translate(232 35) scale(.8)"/>
+ <use href="#lamp" transform="translate(164 37) scale(-1.7 1.7)"/><use href="#lamp" transform="translate(192 35) scale(-.75 .75)"/>
+ <ellipse cx="227" cy="55" rx="33" ry="5" fill="#000" opacity=".6"/>
+ <path fill="#080f0e" d="M204 44h3v-4h3v-2h3v-4h3v-2h19v1h3v2h2v2h2v2h3v2h4v2h2v7h-2v4h-5v-2h-33v2h-6v-4h-1Z"/>
+ <path fill="#b77933" d="M207 40h3v-2h3v-4h3v-2h19v1h-18v2h-2v4h-3v1h-2v2h-3Z"/>
+ <path fill="#3c5441" d="M218 34h17v1h2v3h-21v-2h2Z"/>
+ <path fill="#144332" d="M215 39h25v2h6v1h-36v-2h5ZM217 45h19v3h-19z"/>
+ <path fill="#ffcf83" d="M210 40h12v1h-12zM224 46h6v2h-6z"/>
+ <path fill="#ff461c" d="M206 43h14v2h-14zM235 43h14v2h-14zM209 51h34v.5h-34z"/>
+ <path fill="#ffbc5f" d="M207 43h10v1h-10zM236 43h10v1h-10z"/>
+ <ellipse fill="url(#shine)" cx="212" cy="44" rx="14" ry="4" opacity=".74"/>
+ <ellipse fill="url(#shine)" cx="243" cy="44" rx="14" ry="4" opacity=".74"/>
+ <path fill="#ff8229" opacity=".36" d="M209 52h5l-4 8h-8zM239 52h6l6 8h-10z"/>
+</g>
+<path fill="url(#scan)" d="M0 0h288v60H0z"/>
+</svg>

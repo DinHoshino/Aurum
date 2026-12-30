@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="34" viewBox="0 0 141 34" role="img" aria-label="Руководство">
+  <title>Руководство</title>
+  <rect x=".5" y=".5" width="140" height="33" rx="7" fill="#10261f" stroke="#345b49"/>
+  <g transform="translate(13 9)" color="#9de2b2" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4Q6 1.7 1.4 2.4v10.1q4.6-.7 6.6 1Q10 11.8 14.6 12.5V2.4Q10 1.7 8 4v9.5"/></g>
+  <text x="36" y="22" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="14" fill="#f1f8f2">Руководство</text>
+</svg>

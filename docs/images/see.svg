@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="34" viewBox="0 0 135 34" role="img" aria-label="Скриншоты">
+  <title>Скриншоты</title>
+  <rect x=".5" y=".5" width="134" height="33" rx="7" fill="#10261f" stroke="#345b49"/>
+  <g transform="translate(13 9)" color="#9de2b2" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2.5" width="13" height="11" rx="1.4"/><circle cx="5" cy="6" r="1" fill="currentColor" stroke="none"/><path d="m2 12 3.2-3 2 1.7 3.3-3.8 3.7 4.1"/></g>
+  <text x="36" y="22" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="14" fill="#f1f8f2">Скриншоты</text>
+</svg>

@@ -1,0 +1,141 @@
+.devices {
+  --mono: 'IBM Plex Mono', monospace;
+  --tint: #ffc17112;
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.5;
+}
+.devices h2 { margin: 0 0 20px; font-size: 23px; letter-spacing: -.6px }
+.devices strong { display: block; font-size: 17px; line-height: 1.35 }
+.devices p { margin: 7px 0 0; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.6 }
+.devices button { gap: 9px; transition: background .15s, color .15s, box-shadow .15s }
+.devices button:disabled { cursor: default; opacity: .52 }
+.devices button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+.devices button svg { flex: none }
+.devices-tabs {
+  display: flex;
+  padding: 4px;
+  background: #070f0cd6;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.devices-tabs button { height: 36px; flex: 1; border-radius: 8px; color: var(--muted); font-weight: 700 }
+.devices-tabs button:hover { color: #e2efe9 }
+.devices-tabs button[aria-pressed=true] {
+  color: var(--gold);
+  background: linear-gradient(175deg, #ffc17121, var(--tint));
+  box-shadow: inset 0 0 0 1px #ffc17130, 0 2px 6px #0004;
+}
+.devices-art {
+  color: var(--gold);
+  height: 110px;
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 14px;
+  background:
+    radial-gradient(ellipse at 50% 65%, #64ffbe0b, transparent 70%),
+    radial-gradient(#8fd4aa27 .9px, transparent 1px) center / 12px 12px;
+  mask-image: radial-gradient(ellipse, black 44%, transparent 76%);
+}
+.devices-art.linked { color: var(--green) }
+.devices-art svg { width: 82%; max-width: 324px; filter: drop-shadow(0 3px 6px #5be3ad17) }
+.devices-packets { animation: devices-flow 1s linear infinite }
+@keyframes devices-flow { to { stroke-dashoffset: 18 } }
+@media (prefers-reduced-motion: reduce) { .devices-packets { animation: none } }
+
+.devices form .primary { margin-top: 20px; width: 100% }
+.devices-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 12px; color: var(--muted) }
+.devices-note svg { color: var(--green) }
+.devices label, .devices-label { display: block; font-size: 13px; margin-top: 15px; font-weight: 700 }
+.devices label input { display: block; margin-top: 6px; height: 43px; width: 100%; font: 14px var(--mono); user-select: text }
+.devices .devices-error { color: #ffa58d; overflow-wrap: anywhere; margin-top: 13px }
+.devices-peer {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  background: #5be3ad0a;
+  border: 1px solid #5be3ad26;
+  padding: 10px 13px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.devices-peer code { margin-left: auto; font: 13px var(--mono) }
+.devices-addresses { max-height: 112px; overflow-y: auto }
+.devices-copy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  background: #070f0cc4;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-top: 6px;
+  padding: 6px 6px 6px 13px;
+}
+.devices-copy code { font: 15px var(--mono); user-select: text; overflow-wrap: anywhere }
+.devices-copy button { color: var(--muted); width: 34px; height: 34px; border-radius: 6px; flex: none }
+.devices-copy button:hover { background: #ffffff0f; color: var(--gold) }
+.devices-copy span { position: absolute; right: 46px; font-size: 12px; padding: 4px 8px; background: var(--panel); border-radius: 5px; color: var(--green) }
+.devices-code .devices-copy { color: var(--gold); background: var(--tint); border-color: #ffc17142 }
+.devices-code code { font-size: 17px; font-weight: 600 }
+.devices-actions { display: flex; gap: 12px; margin-top: 21px }
+.devices-actions button { flex: 1; height: 42px; white-space: nowrap; padding: 0 12px }
+
+.devices-remote { border-bottom: 1px solid var(--line); padding-bottom: 20px }
+.devices-remote button { color: #e7f1ee; border-radius: 50%; width: 40px; height: 40px; flex: none }
+.devices-remote button:hover { background: #ffffff0b; color: var(--gold) }
+.devices-track, .devices-time, .devices-volume, .devices-transport { display: flex; align-items: center }
+.devices-track { gap: 12px; justify-content: space-between; margin: 22px 0 9px }
+.devices-track div { min-width: 0 }
+.devices-track strong, .devices-track p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 }
+.devices-track p { margin-top: 3px }
+.devices-track button[aria-pressed=true] { color: var(--gold) }
+.devices input.devices-slider {
+  width: 100%; display: block; appearance: none; height: 20px; margin: 0; padding: 0;
+  background-color: transparent; background-size: 100% 4px; background-repeat: no-repeat;
+  background-position: center; border: 0; box-shadow: none; cursor: pointer; min-width: 0;
+}
+.devices input.devices-slider::-webkit-slider-thumb {
+  appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 10px #ffc1714a;
+}
+.devices input.devices-slider:disabled { opacity: .4; cursor: default }
+.devices-time, .devices-volume span { font: 12px var(--mono); color: var(--muted) }
+.devices-time { justify-content: space-between }
+.devices-transport { gap: 19px; justify-content: center; margin: 5px 0 13px }
+.devices-transport .devices-play {
+  background: linear-gradient(150deg, #ffdb9e, var(--gold) 65%, #e8a34d);
+  color: #1c2119; width: 50px; height: 50px; box-shadow: 0 4px 19px #ffc1712c, inset 0 1px #fff8;
+}
+.devices-transport .devices-play:hover { background: #ffd393; color: #1c2119; box-shadow: 0 4px 22px #ffc1714a }
+.devices-volume { gap: 12px }
+.remoteGameLock{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;color:var(--gold);font-size:12px}
+.devices-volume button { margin-left: -10px }
+.devices-volume span { text-align: right; min-width: 37px }
+.devices-remote .devices-wave {
+  width: 100%; height: 40px; margin-top: 12px; background: var(--tint); color: var(--gold);
+  border-radius: 10px; font-size: 14px; font-weight: 700; border: 1px solid #ffc17136;
+}
+.devices-remote .devices-wave:hover { background: #ffc17120 }
+.devices-remote .remote-queue h3{margin:17px 0 7px;font-size:13px;font-weight:700;letter-spacing:0;color:#9ebbad}
+.remote-queue>div{max-height:clamp(72px,calc(100vh - 596px),175px);overflow:auto}
+.devices-remote .remote-queue button{display:grid;grid-template-columns:16px minmax(0,1.3fr) minmax(0,1fr) 17px;
+  width:100%;height:34px;text-align:left;border-radius:6px;padding:0 7px;font-size:13px}
+.remote-queue b,.remote-queue small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.remote-queue span{font:11px var(--mono);color:#89b59f}
+.remote-queue small{color:var(--muted);font-size:12px}
+.remote-queue svg{color:var(--gold);opacity:.55}
+.remote-queue button:hover svg{opacity:1}
+@media(max-height:740px){
+ .devices h2{margin-bottom:12px}
+ .devices-remote{padding-bottom:11px}
+ .devices-remote .devices-wave{margin-top:5px;height:34px}
+ .devices-track{margin-top:12px}
+ .devices-transport{margin-bottom:5px}
+ .devices-actions{margin-top:11px}
+ .devices-remote .remote-queue h3{margin-top:10px}
+}
