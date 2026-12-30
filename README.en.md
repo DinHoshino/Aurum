@@ -21,7 +21,7 @@
 | [Portable · EXE](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/Aurum-Portable-1.7.1-x64.exe) | Run a single file. It extracts to a temporary directory on each launch. |
 | [Application folder · ZIP](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/Aurum-Folder-1.7.1-x64.zip) | Extract the entire archive and open `Aurum.exe`. |
 
-Version 1.7.1 is unsigned. [SHA-256 checksums](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/SHA256SUMS.txt) · [Release notes](https://github.com/DinHoshino/Aurum/releases/tag/v1.7.1)
+[SHA-256 checksums](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/SHA256SUMS.txt) · [Release notes](https://github.com/DinHoshino/Aurum/releases/tag/v1.7.1)
 
 Select **Попробовать демо** to try three short tracks without a server. To use your own music, enter the Navidrome address, port and credentials. Use the **+** next to the sources to add a second server. Aurum retries temporary connection failures independently for each library.
 

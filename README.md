@@ -22,7 +22,7 @@
 | [Portable · EXE](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/Aurum-Portable-1.7.1-x64.exe) | Запустите один файл. При каждом открытии он распаковывается во временную папку. |
 | [Папка приложения · ZIP](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/Aurum-Folder-1.7.1-x64.zip) | Извлеките весь архив и откройте `Aurum.exe`. Это быстрый способ запуска без установки. |
 
-Выпуск 1.7.1 без подписи издателя. [Контрольные суммы SHA-256](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/SHA256SUMS.txt) · [Что изменилось](CHANGELOG.md)
+[Контрольные суммы SHA-256](https://github.com/DinHoshino/Aurum/releases/download/v1.7.1/SHA256SUMS.txt) · [Что изменилось](CHANGELOG.md)
 
 На экране входа нажмите **Попробовать демо**, чтобы послушать три коротких трека без сервера. Для своей музыки укажите адрес Navidrome, порт и данные входа. Второй сервер можно добавить кнопкой **+** рядом с источниками. Язык интерфейса — русский.
 

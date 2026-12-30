@@ -4,7 +4,8 @@
   "version": "1.7.1",
   "private": true,
   "description": "Aurum Music Player for Navidrome",
-  "author": "Aurum",
+  "author": "DinHoshino",
+  "homepage": "https://github.com/DinHoshino/Aurum",
   "main": "dist-electron/main.cjs",
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -12,6 +13,7 @@
     "build": "npm run typecheck && vite build && node scripts/bundle.mjs",
     "start": "electron .",
     "dist": "npm run build && electron-builder --win --x64",
+    "dist:signed": "pwsh -NoLogo -NoProfile -File scripts/signed-build.ps1",
     "e2e": "node scripts/e2e.mjs",
     "e2e:nearby": "node scripts/nearby-e2e.mjs",
     "e2e:lan": "node scripts/lan-e2e.mjs",
@@ -28,7 +30,7 @@
     "appId": "music.aurum.player",
     "productName": "Aurum",
     "extraFiles": [{"from":"dist/ThirdPartyNotices.txt","to":"ThirdPartyNotices.txt"}],
-    "extraResources": [{"from":"dist-native/Aurum.Meter.exe","to":"native/Aurum.Meter.exe"}],
+    "extraResources": [{"from":"dist-native","to":"native","filter":["Aurum.Meter.exe"]}],
     "directories": {
       "output": "release/1.7.1"
     },
@@ -43,7 +45,11 @@
         "nsis"
       ],
       "icon": "build/icon.ico",
-      "signExecutable": false
+      "signExecutable": false,
+      "signtoolOptions": {
+        "signingHashAlgorithms": ["sha256"],
+        "rfc3161TimeStampServer": "http://timestamp.acs.microsoft.com"
+      }
     },
     "portable": {
       "artifactName": "Aurum-Portable-1.7.1-x64.exe"

@@ -10,7 +10,7 @@ import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 
 const info=createRequire(import.meta.url)('../package.json')
-const out=resolve(info.build.directories.output)
+const out=resolve(info.build.directories.output+(process.argv.includes('--signed')?'-signed':''))
 const dir=join(out,'win-unpacked')
 const portable=join(out,info.build.portable.artifactName)
 const setup=join(out,info.build.nsis.artifactName)
